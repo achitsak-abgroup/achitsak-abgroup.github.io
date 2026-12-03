@@ -1,6 +1,6 @@
-# achitsak-abgroup — Knowledge Base
+# Achitsak's Knowledge Tank
 
-คลังบทวิเคราะห์ ข้อมูล และ market research ของผม จัดเก็บเป็น static HTML โฮสต์บน GitHub Pages
+คลังความรู้ส่วนตัว — บทวิเคราะห์ ข้อมูล และ market research จัดกลุ่มตาม **Business Unit → Project → Report** จัดเก็บเป็น static HTML โฮสต์บน GitHub Pages
 
 **เว็บไซต์:** https://achitsak-abgroup.github.io/
 
