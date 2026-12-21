@@ -4,30 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Leader Survey · ATRX · Achitsak's Knowledge Tank</title>
-<meta name="description" content="สำรวจ market leader และ reference business ของคาร์แคร์อัตโนมัติในไทย เพื่อใช้ออกแบบ T-REX Car Wash">
+<meta name="description" content="Dashboard สรุปการสำรวจภาคสนาม market leader คาร์แคร์เครื่องอัตโนมัติในไทย — 3 รายงาน, 2 แบรนด์, 2 ผู้ผลิตเครื่อง, 16 คัน รวม 279 นาที">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Market Leader Survey · ATRX">
+<meta property="og:description" content="3 รายงาน, 2 แบรนด์, 2 ผู้ผลิตเครื่อง, 16 คัน · เปรียบเทียบโมเดล staffed vs unmanned สำหรับออกแบบ T-REX">
 <meta property="og:locale" content="th_TH">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232a4a73'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='sans-serif' font-size='40' font-weight='700' fill='white'%3EATRX%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/kb.css">
+<link rel="stylesheet" href="/assets/report.css">
+<style>
+  /* Dashboard-specific tweaks (page-scoped) */
+  .two-model {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px; margin-top: 8px;
+  }
+  .model {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--border); border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .model.staffed { border-left-color: var(--warn); }
+  .model.unmanned { border-left-color: var(--accent); }
+  .model .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; font-family: var(--num); font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .model.staffed .tag { color: var(--warn); }
+  .model.unmanned .tag { color: var(--accent); }
+  .model h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .model .who { font-size: 12.5px; color: var(--ink-soft); font-family: var(--num); margin-bottom: 10px; }
+  .model ul { margin: 0; padding-left: 18px; }
+  .model li { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; margin-bottom: 4px; }
+  .model li strong { color: var(--ink); font-weight: 600; }
+
+  /* Comparison matrix: first column = attribute label */
+  table.matrix { min-width: 820px; }
+  table.matrix tbody th {
+    text-align: left; font-weight: 500; color: var(--ink-muted);
+    padding: 10px 12px; background: var(--surface-sub);
+    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    font-size: 12.5px; white-space: nowrap; vertical-align: top;
+  }
+  table.matrix tbody tr:nth-child(even) th { background: var(--surface); }
+  table.matrix thead th { text-align: left; }
+  table.matrix thead th .sub {
+    display: block; font-family: var(--num); font-size: 11px;
+    font-weight: 400; color: var(--ink-soft); letter-spacing: 0.02em;
+    margin-top: 2px; text-transform: none;
+  }
+  table.matrix td { font-size: 13px; }
+  table.matrix td.weak { color: var(--ink-soft); font-style: italic; }
+  table.matrix td.strong { color: var(--ink); font-weight: 500; }
+
+  /* Reports list header row with 'ล่าสุดก่อน' hint */
+  .reports-header {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .reports-header .hint {
+    font-size: 12px; color: var(--ink-soft); font-family: var(--num);
+    letter-spacing: 0.02em;
+  }
+
+  /* Themes section — compact callouts */
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .theme {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+  }
+  .theme .tag {
+    display: inline-block; font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); font-family: var(--num);
+    font-weight: 600; margin-bottom: 6px;
+  }
+  .theme h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .theme p { margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.55; }
+  .theme .src {
+    display: block; margin-top: 8px; font-size: 11.5px; color: var(--ink-soft);
+    font-family: var(--num);
+  }
+</style>
 </head>
-<body>
+<body class="rpt">
 <main class="page">
   <nav class="breadcrumb">
     <a href="../../">Achitsak's Knowledge Tank</a><span class="sep">/</span>
     <a href="../">ATRX</a><span class="sep">/</span>
     Market Leader Survey
   </nav>
+
   <header class="hero">
-    <div class="eyebrow">Market Leader Survey</div>
+    <div class="eyebrow">ATRX · MARKET LEADER SURVEY · DASHBOARD</div>
     <h1>สำรวจ market leader ของคาร์แคร์เครื่องอัตโนมัติ</h1>
-    <p class="lede">สำรวจภาคสนามผู้เล่นรายใหญ่และ reference business ของคาร์แคร์เครื่องอัตโนมัติในไทย เพื่อใช้อ้างอิงออกแบบ operational model ของ T-REX Car Wash</p>
+    <p class="lede">
+      สำรวจภาคสนามผู้เล่นรายใหญ่และ reference business ของคาร์แคร์เครื่องอัตโนมัติในไทย เพื่อใช้อ้างอิงออกแบบ operational model ของ T-REX Car Wash
+      · ถึงตอนนี้ลงสนามแล้ว 3 ครั้ง ครอบคลุม 2 แบรนด์ และ 2 ผู้ผลิตเครื่อง (ISTOBAL · YIGOLI) เปรียบเทียบ "staffed" vs "unmanned/app" model
+    </p>
   </header>
 
+  <div class="stats">
+    <div class="stat">
+      <div class="label">รายงานภาคสนาม</div>
+      <div class="value">3</div>
+      <div class="sub">25 พ.ย. · 3 ธ.ค. · 5 ธ.ค.</div>
+    </div>
+    <div class="stat">
+      <div class="label">แบรนด์</div>
+      <div class="value">2</div>
+      <div class="sub">QuickWash · Lodon Wash&amp;GO</div>
+    </div>
+    <div class="stat">
+      <div class="label">ผู้ผลิตเครื่อง</div>
+      <div class="value">2</div>
+      <div class="sub">ISTOBAL (Spain) · YIGOLI</div>
+    </div>
+    <div class="stat">
+      <div class="label">รถสังเกตรวม</div>
+      <div class="value">16</div>
+      <div class="sub">7 + 3 + 6 คัน</div>
+    </div>
+    <div class="stat">
+      <div class="label">เวลาสังเกตรวม</div>
+      <div class="value">279</div>
+      <div class="sub">นาที · 80 + 89 + 110</div>
+    </div>
+  </div>
+
   <section>
-    <h2>รายงาน</h2>
+    <header>
+      <h2>สองโมเดลธุรกิจที่เห็น</h2>
+      <div class="caption">แบ่งตามวิธีให้บริการและการเก็บเงิน · QuickWash อยู่ขั้วหนึ่ง, Lodon ทั้ง 2 สาขาอยู่อีกขั้ว · T-REX ต้องตัดสินใจว่าจะอยู่ขั้วไหน</div>
+    </header>
+    <div class="two-model">
+      <div class="model staffed">
+        <div class="tag">Staffed · ยืดหยุ่น · touch-up</div>
+        <h3>พนักงาน + เครื่อง (QuickWash)</h3>
+        <div class="who">1 ตัวอย่าง · บางจาก ปิ่นเกล้า · 25 พ.ย. 2026</div>
+        <ul>
+          <li><strong>พนักงาน 3–4 คน</strong> ต่อ shift · 1 คนรับรถ + pre-wash + กดเครื่อง, 2–3 คน finishing</li>
+          <li><strong>ไม่ประกาศราคาเปิด</strong> · คุย service กับคนก่อน (1 ใน 7 คัน)</li>
+          <li><strong>Pre-wash + finishing เป็น manual</strong> ทั้งหมด · machine cycle 7 นาที (ISTOBAL)</li>
+          <li><strong>Vehicle #5 ใช้เวลารวม 36 นาที</strong> (ยาวเพราะ finishing + รอ) · Arrival rate 5.25 คัน/ชม.</li>
+          <li><strong>ความเสี่ยง:</strong> labor cost สูง, มาตรฐานไม่คงที่ขึ้นกับคน, ลูกค้าไม่รู้ราคาล่วงหน้า</li>
+        </ul>
+      </div>
+      <div class="model unmanned">
+        <div class="tag">Unmanned · app-only · 24 ชม.</div>
+        <h3>ไม่มีพนักงาน + จ่ายผ่านแอป (Lodon)</h3>
+        <div class="who">2 ตัวอย่าง · พระราม 9 (3 ธ.ค.) + PTT กาญจนาภิเษก (5 ธ.ค.)</div>
+        <ul>
+          <li><strong>พนักงาน 0 คน</strong> · เครื่อง YIGOLI roll-over ทั้ง 2 สาขา · เปิด 24 ชั่วโมง</li>
+          <li><strong>ราคาเปิดโชว์</strong> · 3 โปรแกรม 69/89/119 บาท · ป้ายดัน 89 เป็น Recommend (decoy)</li>
+          <li><strong>จ่ายผ่าน JETX app + QR</strong> · ไม่มีตู้รับเงินสด · แพ็กเกจไม่อั้น 30 วัน 299/399/499 (จำกัด 1/วัน)</li>
+          <li><strong>Throughput ที่เห็น:</strong> 2 คัน/ชม. (คืนพฤหัส) → 3.8 washes/ชม. (บ่ายวันพ่อ)</li>
+          <li><strong>จุดอ่อน:</strong> onboarding แอปครั้งแรกกินเวลา 7 นาที, dryer เป่าแห้งไม่หมด (ทั้ง 2 สาขา)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <h2>Comparison Matrix</h2>
+      <div class="caption">เปรียบเทียบสิ่งที่สังเกตได้จริงจากทั้ง 3 ครั้ง · ช่องว่างคือข้อมูลที่ยังไม่ได้เก็บ ไม่ใช่ว่าไม่มี · ใช้เป็นแผนที่ gap สำหรับการสำรวจครั้งถัดไป</div>
+    </header>
+    <div class="table-wrap">
+      <table class="report matrix">
+        <thead>
+          <tr>
+            <th style="min-width:160px"></th>
+            <th>QuickWash<span class="sub">บางจาก ปิ่นเกล้า</span></th>
+            <th>Lodon Wash&amp;GO (JETX)<span class="sub">พระราม 9</span></th>
+            <th>Lodon Wash&amp;GO<span class="sub">PTT กาญจนาภิเษก</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>วันที่ · ช่วงเวลา</th>
+            <td class="num">2026-11-25<br><span style="font-family:var(--num);font-size:11.5px;color:var(--ink-soft)">บ่าย · 15:18–16:38 (80 นาที)</span></td>
+            <td class="num">2026-12-03<br><span style="font-family:var(--num);font-size:11.5px;color:var(--ink-soft)">คืนพฤหัส · 20:22–21:51 (89 นาที)</span></td>
+            <td class="num">2026-12-05<br><span style="font-family:var(--num);font-size:11.5px;color:var(--ink-soft)">บ่ายวันพ่อ · 15:36–17:27 (110 นาที)</span></td>
+          </tr>
+          <tr>
+            <th>ทำเล</th>
+            <td>ริมถนนบรมราชชนนี · ใต้ทางด่วน</td>
+            <td>ติดร้านสะดวกซัก + ร้านพิซซ่า · กลางเมือง 24 ชม.</td>
+            <td>ในสถานี PTT (Oil + EV) · กาญจนาภิเษก</td>
+          </tr>
+          <tr>
+            <th>เครื่อง</th>
+            <td>ISTOBAL (Spain) · machine cycle 7 นาที</td>
+            <td>YIGOLI (brand JETX)</td>
+            <td>YIGOLI roll-over, brush type</td>
+          </tr>
+          <tr>
+            <th>โมเดลบริการ</th>
+            <td class="strong">Staffed</td>
+            <td class="strong">Unmanned · app-only</td>
+            <td class="strong">Unmanned · app-only</td>
+          </tr>
+          <tr>
+            <th>พนักงาน</th>
+            <td>3–4 คน</td>
+            <td>0</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th>โปรแกรม &amp; ราคา</th>
+            <td class="weak">ไม่ประกาศหน้าร้าน</td>
+            <td>3 / 5 / 7 นาที · 69 / 89 / 119 บาท</td>
+            <td>3 / 5 / 7 นาที · 69 / 89 / 119 บาท</td>
+          </tr>
+          <tr>
+            <th>แพ็กเกจไม่อั้น 30 วัน</th>
+            <td class="weak">ยังไม่ทราบ</td>
+            <td>299 / 399 / 499 · จำกัด 1/วัน</td>
+            <td>299 / 399 / 499 · จำกัด 1/วัน</td>
+          </tr>
+          <tr>
+            <th>วิธีจ่ายเงิน</th>
+            <td>พนักงานรับ (ยังไม่ confirm วิธี)</td>
+            <td>JETX app + QR + โอน · ไม่มีเงินสด</td>
+            <td>JETX app + QR + โอน · ไม่มีเงินสด</td>
+          </tr>
+          <tr>
+            <th>Throughput (สังเกต)</th>
+            <td>5.25 arrivals/ชม. (descriptive)</td>
+            <td>~2 คัน/ชม. (คืนพฤหัส ไม่ใช่พีค)</td>
+            <td>3.8 washes/ชม.</td>
+          </tr>
+          <tr>
+            <th>ยอดรถในการสังเกต</th>
+            <td>7 คัน / 80 นาที</td>
+            <td>3 คัน / 89 นาที</td>
+            <td>6 คัน (7 washes) / 110 นาที</td>
+          </tr>
+          <tr>
+            <th>รายได้ช่วงสังเกต</th>
+            <td class="weak">ไม่ทราบ (ไม่เห็นราคา)</td>
+            <td>฿277 · เฉลี่ย ฿92 / wash</td>
+            <td>฿643 · เฉลี่ย ฿92 / wash</td>
+          </tr>
+          <tr>
+            <th>น้ำสำรอง</th>
+            <td>2 × 3,000 L (~6,000 L)</td>
+            <td class="weak">ไม่ได้เก็บ</td>
+            <td>~2–3 × 1,000 L (~3,000 L) + buffer</td>
+          </tr>
+          <tr>
+            <th>EV ในกลุ่มลูกค้า</th>
+            <td class="weak">ไม่ได้บันทึก EV ratio</td>
+            <td>2 / 3 คัน (BYD Seal, MG EP แท็กซี่)</td>
+            <td>1 / 6 คัน (GWM ORA Good Cat)</td>
+          </tr>
+          <tr>
+            <th>พื้นที่คิว</th>
+            <td class="weak">ไม่ได้ประเมิน</td>
+            <td class="weak">ไม่ได้ประเมิน</td>
+            <td>1 คัน · คันที่ 2 ขวาง FIT Auto ข้าง ๆ</td>
+          </tr>
+          <tr>
+            <th>จุดเด่นที่เห็น</th>
+            <td>พนักงาน finishing เพิ่มคุณภาพ · pre-wash manual เจาะคราบได้ดี</td>
+            <td>ราคาชัด · decoy pricing · ลูกค้าแท็กซี่ EV เลือกแพงสุด</td>
+            <td>Impulse customer จากในสถานี PTT · รีวิว Google 4.3</td>
+          </tr>
+          <tr>
+            <th>จุดอ่อนที่เห็น</th>
+            <td>Metal sheet ติดถึงพื้น (corrosion risk) · labor-dependent quality</td>
+            <td>โปรแกรม 69 บาท เป่าแห้งไม่หมด · หน้าจอไม่มีภาษาไทย</td>
+            <td>Dryer top-down เท่านั้น · พื้นที่คิวจำกัด · onboarding แอปครั้งแรก 7 นาที</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <h2>รายงานทั้งหมด</h2>
+      <div class="caption">เรียงล่าสุดก่อน · กดเข้าไปอ่าน Vehicle log, observations, และ takeaways ของแต่ละสาขาแบบเต็ม</div>
+    </header>
     <div class="reports">
       <a href="20261205-lodon-washgo-ptt-kanchanaphisek-field-observation/" class="r-card">
         <div class="date">2026-12-05</div>
@@ -56,8 +316,93 @@
     </div>
   </section>
 
+  <section>
+    <header>
+      <h2>ธีมที่เริ่มเห็นข้าม 3 รายงาน</h2>
+      <div class="caption">pattern ที่ปรากฏมากกว่า 1 สาขา · ยังเป็น hypothesis ต้องยืนยันด้วยการสำรวจเพิ่ม ไม่ใช่ข้อสรุป</div>
+    </header>
+    <div class="themes">
+      <div class="theme">
+        <div class="tag">เครื่อง · dryer</div>
+        <h3>การเป่าแห้งเป็นจุดอ่อนของ YIGOLI</h3>
+        <p>
+          ทั้ง 2 สาขา Lodon (คนละทำเล คนละรุ่นแบรนด์) เจอปัญหาเดียวกัน — โปรแกรมถูกเป่าแห้งไม่หมด (พระราม 9) และ dryer top-down ไม่ตามรูปรถ (PTT) · ตรงกับรีวิว Google ของ PTT ด้วย
+        </p>
+        <span class="src">พบใน: 3 ธ.ค. · 5 ธ.ค.</span>
+      </div>
+      <div class="theme">
+        <div class="tag">ทำเล · co-location</div>
+        <h3>ลูกค้ามา "เพราะเหตุอื่น" แล้วแวะล้างรถ</h3>
+        <p>
+          พระราม 9 ติดร้านสะดวกซัก + พิซซ่า · PTT อยู่ในสถานีน้ำมัน (Impulse customer คันที่ 6 มาจากในสถานี) · ร้านล้างรถคนเดียว ไม่พอ ต้องจับคู่กับ anchor อื่น
+        </p>
+        <span class="src">พบใน: 3 ธ.ค. · 5 ธ.ค.</span>
+      </div>
+      <div class="theme">
+        <div class="tag">ลูกค้า · EV</div>
+        <h3>EV ไม่ใช่ niche อีกต่อไป</h3>
+        <p>
+          พระราม 9: 2/3 เป็น EV (รวมแท็กซี่) · PTT: 1/6 (GWM ORA) · ทำเลคู่หัวชาร์จ EV น่าจะได้ demand ที่ร้านน้ำมันยังไม่ได้
+        </p>
+        <span class="src">พบใน: 3 ธ.ค. · 5 ธ.ค.</span>
+      </div>
+      <div class="theme">
+        <div class="tag">Pricing · membership</div>
+        <h3>Decoy pricing + ไม่อั้น 1/วัน เป็นสูตร Lodon ทุกสาขา</h3>
+        <p>
+          3 โปรแกรม 69/89/119 กับไม่อั้น 299/399/499 cap 1/วัน ตัดเที่ยงคืน — เหมือนกันทั้ง 2 สาขา · T-REX ต้องเลือกว่าจะชนที่ price-tier หรือ differentiate (น้ำ RO, side dryer, TP+)
+        </p>
+        <span class="src">พบใน: 3 ธ.ค. · 5 ธ.ค.</span>
+      </div>
+      <div class="theme">
+        <div class="tag">Bay dead time</div>
+        <h3>เวลาเสียในช่อง ≈ 1 wash ต่อ shift</h3>
+        <p>
+          onboarding แอปครั้งแรก (7 นาที) + wash ซ้ำในช่อง + ออกช้า · กินเวลาเทียบเท่า 1 คัน/บ่าย · T-REX ควรออกแบบให้จ่ายก่อนเข้าช่อง + เว็บจ่ายโดยไม่ต้องมีแอป
+        </p>
+        <span class="src">พบใน: 5 ธ.ค. (ชัดที่สุด)</span>
+      </div>
+      <div class="theme">
+        <div class="tag">Construction</div>
+        <h3>ยกขอบล่างผนัง 10–15 ซม. เพื่อลด corrosion</h3>
+        <p>
+          QuickWash ติด metal sheet ถึงพื้น เห็นความเสี่ยงสะสมความชื้น · ทั้ง Lodon ก็อยู่ในพื้นที่เปียกตลอด · T-REX ควรออกแบบ base detail ที่ทนน้ำตั้งแต่ต้น
+        </p>
+        <span class="src">พบใน: 25 พ.ย.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <h2>ครั้งต่อไป · ที่ยังควรไปสำรวจ</h2>
+      <div class="caption">รายการนี้สะสมมาจาก "open questions" ของทั้ง 3 รายงาน · เรียงจากที่ unlock ข้อมูลได้มากที่สุด</div>
+    </header>
+    <div class="qa">
+      <ol>
+        <li><strong>Lodon สาขาใดสาขาหนึ่ง ช่วงพีค</strong> (วันหยุดบ่าย หรือวันธรรมดา 17:30–19:00) — ยืนยัน throughput จริง · ดูว่าคิวล้นหรือไม่ · นับ "balking cars" (รถที่ขับผ่านไปเพราะคิวยาว)</li>
+        <li><strong>ISTOBAL vs YIGOLI side-by-side</strong> — ถ่าย nameplate ของทั้ง 2 เครื่อง · เทียบ cycle breakdown (ล้าง/wax/เป่า) · ยืนยันว่า dryer ของ ISTOBAL ตามรูปรถหรือไม่</li>
+        <li><strong>Lodon 1 ชม. หลัง 22:00</strong> — เปิด 24 ชม. คุ้มหรือไม่ · มีลูกค้ากลางคืนจริงไหม</li>
+        <li><strong>คู่แข่งรายที่ 3</strong> — Sengcarcare หรือ touchless เจ้าหนึ่ง เพื่อเติม sample ให้ matrix · ปัจจุบันเทียบได้แค่ "staffed vs unmanned" ยังขาด "touchless"</li>
+        <li><strong>ถามเจ้าของ/พนักงาน</strong> — ที่ Lodon: วิธี check plate ของสมาชิก + กลไกกล้องหน้าช่อง · ที่ QuickWash: ราคา + จำนวน shift</li>
+        <li><strong>ค่าเช่า / revenue share ที่ PTT</strong> — เพื่อคำนวณ business case ของทำเลในสถานี (ตอนนี้ประมาณการมี unknown เยอะ)</li>
+      </ol>
+    </div>
+  </section>
+
+  <aside class="method">
+    <p>
+      <strong>Methodology.</strong>
+      แต่ละรายงานใช้เวลาสังเกตสั้น 80–110 นาที จุดเดียว ไม่ใช่ capacity study เชิงสถิติ ·
+      <strong>Throughput ที่เห็น</strong> เป็น descriptive rate ของช่วงเวลานั้น ๆ ไม่ใช่ capacity · ค่าอาจต่างกันคนละเท่าในวันพีค ·
+      <strong>Comparison matrix</strong> รวบจาก observation จริง + สิ่งที่ตั้งใจเก็บต่างกันใน 3 ครั้ง (รายงานแรกยังไม่ได้ track EV ratio, พื้นที่คิว, ฯลฯ) — ช่องว่างคือ gap ของการเก็บข้อมูล ไม่ใช่ข้อสรุปว่าไม่มี ·
+      <strong>Themes</strong> ยังเป็น hypothesis จาก sample เล็ก ต้องการ observation เพิ่มก่อนปักหลัก ·
+      ตัวเลขทั้งหมด incl. VAT, excl. สมาชิก · เวลา Thailand local (UTC+7)
+    </p>
+  </aside>
+
   <footer class="foot">
-    <div><a href="../">← กลับ ATRX</a></div>
+    <div><a href="../">← กลับ ATRX</a>&nbsp;·&nbsp;<a href="../../">หน้าหลัก</a></div>
   </footer>
 </main>
 </body>
