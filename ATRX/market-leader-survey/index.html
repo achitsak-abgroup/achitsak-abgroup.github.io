@@ -113,6 +113,24 @@
   .svg-chart .window-bg { fill: var(--surface-sub); }
   .svg-chart .window-end { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 2; }
 
+  .chart-legend {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    margin: 12px 0 0;
+    font-family: var(--num); font-size: 12px; color: var(--ink-muted);
+  }
+  .chart-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend .sw {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--surface); display: inline-block;
+  }
+  .chart-legend .sw.qw { background: var(--warn); }
+  .chart-legend .sw.r9 { background: var(--bar); }
+  .chart-legend .sw.ptt { background: var(--good); }
+  .chart-legend .sw.ev {
+    width: 11px; height: 11px; border-radius: 0;
+    background: var(--ink-muted); transform: rotate(45deg); border-width: 1.5px;
+  }
+
   /* Themes section — compact callouts */
   .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   .theme {
@@ -323,6 +341,78 @@
           <strong>QuickWash:</strong> เข้าถี่ช่วงต้น (5 คันใน 44 นาทีแรก) หยุด 30 นาที แล้ว #6, #7 เข้าพร้อมกันเกือบท้าย (#7 ยัง queue) ·
           <strong>Lodon พระราม 9:</strong> ว่าง 23 นาทีแรก, คันเดียวแล้วหยุด 40 นาที, 2 คันเข้าติดตอนจบ ·
           <strong>Lodon PTT:</strong> ติด 2 คันต้นชั่วโมง, ว่าง 43 นาที, แล้วติด 4 washes รวดช่วงท้าย (รวมคันที่กลับมา re-wash + EV ที่รอคิว 13 นาที + ลูกค้าใหม่ onboarding 7 นาที)
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>ลูกค้าเป็นใคร · อายุรถ vs ราคาเปิดตัว</h3>
+        <div class="chart-sub">จุดหนึ่ง = รถคันหนึ่งใน log · 14 คัน (ตัดคันที่ไม่ทราบอายุ — Mitsubishi Xpander QW #2 กับ Suzuki MPV R9 #2) · ◆ = EV · ราคาเปิดตัวประเมินจากราคาไทยเมื่อรุ่น/ปีนั้นออกจากโรงงาน (ไม่ใช่ราคามือสองปัจจุบัน)</div>
+        <svg class="svg-chart" viewBox="0 0 740 280" role="img" aria-label="อายุรถ vs ราคาเปิดตัว · 3 สาขา">
+          <!-- Horizontal gridlines at 750, 1000, 1250 -->
+          <line class="gridline" x1="60" y1="186.25" x2="720" y2="186.25"/>
+          <line class="gridline" x1="60" y1="132.5" x2="720" y2="132.5"/>
+          <line class="gridline" x1="60" y1="78.75" x2="720" y2="78.75"/>
+
+          <!-- Vertical gridlines at age 3, 6, 9 -->
+          <line class="gridline" x1="225" y1="25" x2="225" y2="240"/>
+          <line class="gridline" x1="390" y1="25" x2="390" y2="240"/>
+          <line class="gridline" x1="555" y1="25" x2="555" y2="240"/>
+
+          <!-- Axes -->
+          <line class="axis" x1="60" y1="240" x2="720" y2="240"/>
+          <line class="axis" x1="60" y1="25" x2="60" y2="240"/>
+
+          <!-- Y tick labels (฿k new) -->
+          <text class="tick" x="55" y="244" text-anchor="end">500</text>
+          <text class="tick" x="55" y="190" text-anchor="end">750</text>
+          <text class="tick" x="55" y="136" text-anchor="end">1,000</text>
+          <text class="tick" x="55" y="82" text-anchor="end">1,250</text>
+          <text class="tick" x="55" y="29" text-anchor="end">1,500</text>
+          <text class="axis-unit" x="20" y="135" text-anchor="middle" transform="rotate(-90 20 135)">ราคาเปิดตัว (฿k)</text>
+
+          <!-- X tick labels (years) -->
+          <text class="tick" x="60" y="257" text-anchor="middle">0</text>
+          <text class="tick" x="225" y="257" text-anchor="middle">3</text>
+          <text class="tick" x="390" y="257" text-anchor="middle">6</text>
+          <text class="tick" x="555" y="257" text-anchor="middle">9</text>
+          <text class="tick" x="720" y="257" text-anchor="middle">12</text>
+          <text class="axis-unit" x="390" y="272" text-anchor="middle">อายุรถ (ปีประมาณ)</text>
+
+          <!-- QuickWash (manned) · 6 dots -->
+          <circle class="dot qw" cx="607" cy="203" r="7"><title>QW #1 · Toyota Vios ดำ · 10+ ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+          <circle class="dot qw" cx="500" cy="143" r="7"><title>QW #3 · Nissan Kicks · ~8 ปี · เปิดตัว ~฿950k (ICE/e-Power)</title></circle>
+          <circle class="dot qw" cx="335" cy="47" r="7"><title>QW #4 · Mazda CX-5 · ~5 ปี · เปิดตัว ~฿1,400k (ICE)</title></circle>
+          <circle class="dot qw" cx="613" cy="186" r="7"><title>QW #5 · Ford EcoSport · 10+ ปี · เปิดตัว ~฿750k (ICE)</title></circle>
+          <circle class="dot qw" cx="472" cy="212" r="7"><title>QW #6 · Toyota Vios ขาว · 5–10 ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+          <circle class="dot qw" cx="280" cy="111" r="7"><title>QW #7 · Toyota Corolla Cross · 3–5 ปี · เปิดตัว ~฿1,100k (ICE/HV)</title></circle>
+
+          <!-- Lodon Rama 9 · 2 dots (both EV = diamond) -->
+          <polygon class="dot r9" points="170,29 177,36 170,43 163,36"><title>R9 #1 · BYD Seal EV · ≤3 ปี · เปิดตัว ~฿1,450k · EV</title></polygon>
+          <polygon class="dot r9" points="335,179 342,186 335,193 328,186"><title>R9 #3 · MG EP EV แท็กซี่ · ~5 ปี · เปิดตัว ~฿750k · EV</title></polygon>
+
+          <!-- Lodon PTT · 6 dots (GWM ORA = EV diamond) -->
+          <circle class="dot ptt" cx="610" cy="154" r="7"><title>PTT #1 · Toyota Altis · 10+ ปี · เปิดตัว ~฿900k (ICE)</title></circle>
+          <circle class="dot ptt" cx="383" cy="208" r="7"><title>PTT #2 · Mazda 2 hatch · 5+ ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+          <circle class="dot ptt" cx="397" cy="208" r="7"><title>PTT #3 · Toyota Vios ขาว · 5+ ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+          <circle class="dot ptt" cx="332" cy="200" r="7"><title>PTT #4 · Mazda 2 ขาว · ~5 ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+          <polygon class="dot ptt" points="225,147 232,154 225,161 218,154"><title>PTT #5 · GWM ORA Good Cat · ~3 ปี · เปิดตัว ~฿900k · EV</title></polygon>
+          <circle class="dot ptt" cx="615" cy="213" r="7"><title>PTT #6 · Honda City · 10+ ปี · เปิดตัว ~฿650k (ICE)</title></circle>
+
+          <!-- Cluster shading: value/convenience segment box (age 5-10, price 600-900k) -->
+          <rect x="335" y="154" width="275" height="64.5" fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" rx="6"/>
+          <text class="axis-unit" x="472" y="148" text-anchor="middle" style="font-style:italic">กระจุก value/convenience · อายุ 5–10 ปี · เปิดตัว ฿600–900k</text>
+        </svg>
+        <div class="chart-legend">
+          <span class="lg"><span class="sw qw"></span>QuickWash (manned) · 6 คัน</span>
+          <span class="lg"><span class="sw r9"></span>Lodon พระราม 9 (unmanned) · 2 คัน</span>
+          <span class="lg"><span class="sw ptt"></span>Lodon PTT (unmanned) · 6 คัน</span>
+          <span class="lg"><span class="sw ev"></span>EV (diamond marker)</span>
+        </div>
+        <div class="chart-note">
+          <strong>Pattern เด่น:</strong> รถส่วนใหญ่กระจุกที่ 5–10 ปี ราคาเปิดตัว ฿600–900k · segment value/convenience ทั้ง manned และ unmanned ·
+          ค่าเฉลี่ยอายุ: QW ~7.4 ปี · R9 ~3.5 ปี (n=2 ต่ำมาก) · PTT ~6.7 ปี ·
+          <strong>ตัวแปลก (outliers):</strong> Mazda CX-5 ที่ QW (฿1.4M, ~5 ปี · ตรงกับ hypothesis รถแพง → manned) · <strong>BYD Seal EV ที่ Lodon พระราม 9 (฿1.45M, ≤3 ปี)</strong> ขัด hypothesis — รถใหม่-แพงใช้ IBA brush · เลือกโปรแกรมถูกสุด 3 นาที · อาจเป็น low-touch customer หรือเจ้าของ EV มี usage pattern ต่าง ·
+          <strong>Hypothesis ที่ตั้งได้:</strong> รถใหม่/แพง → manned หรือ touchless · รถกลาง-เก่า → IBA brush ได้ · ยังต้อง observe เพิ่ม 2–3 รอบ ให้ sample ถึง ~40 คัน จึงจะยืนยัน
         </div>
       </div>
     </div>
